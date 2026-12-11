@@ -1,0 +1,41 @@
+{
+ "id": "site-tall-el-hammam",
+ "종류": "유적",
+ "이름": "텔 엘함맘(Tall el-Hammam) 중기 청동기 유적",
+ "구절": [
+  "창 13:10-12",
+  "창 19:24-28"
+ ],
+ "무엇": "요단 계곡 남부, 사해 북동쪽 키카르 평야에서 발견된 유적이다. 중기 청동기 시대의 거대 요새 도시였다. 북부 소돔 후보지로 제시되었다.",
+ "언제": "기원전 1650년경(중기 청동기 II기 파괴층 주장).",
+ "어디": "텔 엘함맘(요르단 발카 주, 31.84°N, 35.67°E)",
+ "발굴": "스티븐 콜린스(Trinity Southwest University, 2005-)",
+ "소장": null,
+ "요지": "소돔 북부 설의 거점이다. 창 13:10의 요단 들판(키카르) 지리 묘사와 잘 맞는다고 본다. 중기 청동기 연대도 맞는다고 본다. 그러나 2021년 '우주 공중폭발(airburst)' 가설 논문이 나왔다. 이 논문은 데이터 조작·오류 논란 끝에 2025년 철회되었다.",
+ "출처": [
+  {
+   "서지": "T. E. Bunch et al., A Tunguska sized airburst destroyed Tall el-Hammam a Middle Bronze Age city in the Jordan Valley near the Dead Sea, Scientific Reports 11:18632 (2021; Retracted 2025)",
+   "주소": "https://www.nature.com/articles/s41598-021-97778-3",
+   "등급": "A"
+  },
+  {
+   "서지": "Retraction Note: A Tunguska sized airburst destroyed Tall el-Hammam a Middle Bronze Age city in the Jordan Valley near the Dead Sea, Scientific Reports 15 (24 April 2025)",
+   "주소": "https://doi.org/10.1038/s41598-025-99265-5",
+   "등급": "A"
+  }
+ ],
+ "반론": [
+  {
+   "학자": "M. Boslough et al. / Scientific Reports Editors",
+   "서지": "Scientific Reports Retraction Note (2025)",
+   "요지": "발표된 이미지·시료 분석의 신뢰성이 검증을 통과하지 못했다. 우주 폭발 결론도 마찬가지였다. 그래서 2021년 원 논문이 공식 철회되었다."
+  }
+ ],
+ "신호": "논쟁",
+ "설교거리": "텔 엘함맘의 운석 폭발 주장은 학술지 철회로 끝났다. 성경의 심판 기사를 자극적인 과학 가설로 섣불리 입증하려 하면 안 된다.",
+ "확인일": "2026-12-11",
+ "osis": [
+  "Gen.13.10-Gen.13.12",
+  "Gen.19.24-Gen.19.28"
+ ]
+}

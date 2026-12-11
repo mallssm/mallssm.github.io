@@ -1,0 +1,38 @@
+{
+ "id": "artifact-temptation-cylinder-seal",
+ "종류": "유물",
+ "이름": "이른바 '유혹의 원통 인장'(BM 89326)",
+ "구절": [
+  "창 3:1-7"
+ ],
+ "무엇": "후기 아카드 시대 원통 인장이다. 열매 달린 나무 양옆에 두 존재가 있다. 하나는 뿔 달린 관을 쓴 신이고, 하나는 사람이다. 그 뒤에 뱀 한 마리가 새겨졌다.",
+ "언제": "기원전 2200-2100년경(후기 아카드 시대, 양식 연대).",
+ "어디": "메소포타미아(출토지 미상, 바벨론 수집품)",
+ "발굴": "존 로버트 스튜어트 수집품(1846년 대영박물관 입수)",
+ "소장": "대영박물관(British Museum) ME 89326",
+ "요지": "19세기 조지 스미스 등은 이 인장을 증거로 보았다. 창 3장 에덴 동산 유혹 장면의 고대 증거라는 것이다. 현대 아시리아학의 결론은 다르다. 뿔 달린 관은 신성을 뜻한다. 장면은 대추야자 나무 의례일 뿐이다. 성경의 아담과 하와와는 관계가 없다.",
+ "출처": [
+  {
+   "서지": "Albert T. Clay, Light on the Old Testament from Babel (Philadelphia, 1907), p. 83 (책장: clay-light-on-the-old-testament-from-babel.txt)",
+   "주소": "https://archive.org/details/lightonoldtestam00clay",
+   "등급": "B"
+  },
+  {
+   "서지": "George Smith, The Chaldean Account of Genesis (London, 1876), p. 90-91 (책장: george-smith-chaldean-account-of-genesis-1876.txt)",
+   "주소": "https://archive.org/details/chaldeanaccounto00smit",
+   "등급": "B"
+  },
+  {
+   "서지": "British Museum Collection Online, ME 89326 (1846,0523.347)",
+   "주소": "https://www.britishmuseum.org/collection/object/W_1846-0523-347",
+   "등급": "A"
+  }
+ ],
+ "반론": [],
+ "신호": "확실",
+ "설교거리": "BM 89326은 '에덴의 유혹 인장'으로 오래 설교에 쓰였다. 실은 메소포타미아 대추야자 의례였다. 닮아 보이는 그림을 섣불리 성경 증거로 내세우지 말자.",
+ "확인일": "2026-12-11",
+ "osis": [
+  "Gen.3.1-Gen.3.7"
+ ]
+}

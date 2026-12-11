@@ -1,0 +1,44 @@
+{
+ "id": "issue-tehom-tiamat",
+ "종류": "쟁점",
+ "이름": "창 1:2 '깊음(테홈)'과 바벨론 '티아마트' 관계 논쟁",
+ "구절": [
+  "창 1:2"
+ ],
+ "무엇": "창 1:2 히브리어 '테홈(tĕhôm, 깊음)'의 기원을 둘러싼 언어·신학 논쟁이다. 한쪽은 에누마 엘리시의 바다 여신 '티아마트(Tiāmat)'에서 빌려 왔다고 본다. 신화의 색을 빼고 말만 남겼다는 것이다. 다른 쪽은 공통 셈어 어근에서 따로 자란 단어로 본다.",
+ "언제": "1895년 궁켈(Gunkel) 이후 현대 고대 근동 언어학 논쟁.",
+ "어디": "고대 근동 서셈어·아카드어 문헌",
+ "발굴": null,
+ "소장": null,
+ "요지": "궁켈은 테홈을 티아마트 신화의 잔재로 보았다. 현대 언어학(츠무라 등)은 다르게 논증했다. 근거는 음운 변화다. 아카드어 Tiāmat이 히브리어 tĕhôm으로 바로 넘어올 수 없다. 테홈은 우가릿어 thm과 같은 공통 셈어 어근이다. 뜻은 '바다·심연'이다.",
+ "출처": [
+  {
+   "서지": "Albert T. Clay, Light on the Old Testament from Babel (Philadelphia, 1907), p. 69 (책장: clay-light-on-the-old-testament-from-babel.txt)",
+   "주소": "https://archive.org/details/lightonoldtestam00clay",
+   "등급": "B"
+  },
+  {
+   "서지": "George Smith, The Chaldean Account of Genesis (London, 1876), p. 64-65 (책장: george-smith-chaldean-account-of-genesis-1876.txt)",
+   "주소": "https://archive.org/details/chaldeanaccounto00smit",
+   "등급": "B"
+  }
+ ],
+ "반론": [
+  {
+   "학자": "H. Gunkel",
+   "서지": "Schöpfung und Chaos (1895)",
+   "요지": "창 1:2의 테홈은 바벨론 창조 신화의 괴물 티아마트를 비신화화하여 흔적만 남긴 표현이다."
+  },
+  {
+   "학자": "D. T. Tsumura",
+   "서지": "Creation and Destruction (2005)",
+   "요지": "음운 법칙상 티아마트의 'a'가 테홈으로 변할 수 없다. 두 단어는 공통 셈어 어근을 나눠 가질 뿐 직접 빌려 온 말이 아니다."
+  }
+ ],
+ "신호": "논쟁",
+ "설교거리": "혼돈의 '깊음'은 하나님과 맞서 싸우는 괴물이 아니다. 창조주의 영이 그 위에 고요히 운행하신다. 깊음은 그 아래 놓인 무력한 재료일 뿐이다.",
+ "확인일": "2026-12-11",
+ "osis": [
+  "Gen.1.2"
+ ]
+}

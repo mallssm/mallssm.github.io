@@ -1,0 +1,42 @@
+{
+ "id": "site-tell-el-daba-avaris",
+ "종류": "유적",
+ "이름": "텔 엘다바(고대 아바리스) 유적",
+ "구절": [
+  "창 45:10",
+  "창 47:1-11",
+  "창 50:22-26"
+ ],
+ "무엇": "나일 삼각주 동부의 서아시아(셈족)계 정착지 유적이다. 중왕국 말기부터 번성했고, 제2중간기에는 힉소스 왕조의 수도였다.",
+ "언제": "기원전 1800-1550년경(이집트 중왕국 말~제2중간기, 층위·토기 편년).",
+ "어디": "텔 엘다바(이집트 샤르키야 주, 30.79°N, 31.82°E)",
+ "발굴": "만프레드 비탁(Manfred Bietak, 오스트리아 고고학연구소, 1966-)",
+ "소장": "카이로 이집트 박물관 등 분산",
+ "요지": "이집트 땅 한복판에 가나안 양식의 집과 무덤이 대거 남아 있다. 당나귀 순장과 셈족 관료의 궁전터도 나왔다. 고센 땅에 정착한 야곱 집안과 요셉 시대의 사회·지리 배경을 가장 잘 보여 준다.",
+ "출처": [
+  {
+   "서지": "G. W. El-Shimy et al., Exploratory palynological studies at the Tell el-Daba'a-Avaris archaeological site, PLoS ONE 13(2) (2018)",
+   "주소": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5802438/",
+   "등급": "A"
+  },
+  {
+   "서지": "Flavius Josephus, Against Apion, Book I [책장: Josephus-Against-Apion-I.txt]",
+   "주소": "https://penelope.uchicago.edu/josephus/apion-1.html",
+   "등급": "B"
+  },
+  {
+   "서지": "W. M. Flinders Petrie, Hyksos and Israelite Cities (London, 1906) [책장: petrie-hyksos-and-israelite-cities.txt]",
+   "주소": "책장:petrie-hyksos-and-israelite-cities.txt",
+   "등급": "B"
+  }
+ ],
+ "반론": [],
+ "신호": "확실",
+ "설교거리": "나일 삼각주 동쪽 아바리스에서 가나안식 집이 나왔다. 셈족 고위 관료의 묘역도 나왔다. 이집트 땅에 뿌리내린 히브리 이주민 이야기는 공허한 상상이 아니다.",
+ "확인일": "2026-12-11",
+ "osis": [
+  "Gen.45.10",
+  "Gen.47.1-Gen.47.11",
+  "Gen.50.22-Gen.50.26"
+ ]
+}

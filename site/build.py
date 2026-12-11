@@ -206,6 +206,8 @@ const a=document.createElement('a');a.href=x.u;a.textContent=x.t;li.appendChild(
 
 def main():
     books, cards, passages = load()
+    # 장·절 차례로 (id "gen-11-27-12-5" → (11, 27)). 글자 차례면 1·11·24·3 순이 된다.
+    passages.sort(key=lambda p: (p["book"], *[int(x) for x in p["id"].split("-")[1:3]]))
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)

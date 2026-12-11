@@ -1,0 +1,44 @@
+{
+ "id": "document-atrahasis-tablets",
+ "종류": "문서",
+ "이름": "아트라하시스 서사시 토판",
+ "구절": [
+  "창 1:26-28",
+  "창 6:5-8",
+  "창 6:14-16",
+  "창 9:1"
+ ],
+ "무엇": "고바빌로니아 아카드어 서사시다. 신들의 노동을 대신할 인간이 창조된다. 인구 과잉과 소음 때문에 홍수 심판이 내린다. 그 속에서 아트라하시스가 살아남는다.",
+ "언제": "기원전 17세기(아미-사두카 치세 11-12년, 콜로폰 연대).",
+ "어디": "시파르 등 남부 메소포타미아(현대 이라크)",
+ "발굴": "19세기 말 메소포타미아 출토(대영박물관·모르간 도서관 등 분산)",
+ "소장": "대영박물관 BM 78941 외 다수",
+ "요지": "창세기 1-9장처럼 창조에서 홍수로 이어지는 큰 틀을 지녔다. 아트라하시스에서 인간의 번성은 신들을 귀찮게 해 재앙을 부른다. 창세기는 생육과 번성을 축복으로 선언한다.",
+ "출처": [
+  {
+   "서지": "CDLI (Cuneiform Digital Library Initiative), P285809 (BM 078941 + BM 078943, Sippar)",
+   "주소": "https://cdli.earth/artifacts/285809",
+   "등급": "A"
+  },
+  {
+   "서지": "Stephanie M. Dalley, Myths from Mesopotamia: Creation, the Flood, Gilgamesh, and Others (Oxford University Press, 1989), \"Atrahasis\" (OMNIKA Library)",
+   "주소": "https://omnika.org/texts/66",
+   "등급": "B"
+  },
+  {
+   "서지": "Livius.org, The Epic of Atraḥasis (ANET 104-106)",
+   "주소": "https://www.livius.org/sources/content/anet/104-106-the-epic-of-atrahasis",
+   "등급": "C"
+  }
+ ],
+ "반론": [],
+ "신호": "확실",
+ "설교거리": "고대 바벨론 신화에서 인간이 늘어나는 것은 신들의 잠을 깨우는 소음이었다. 창세기는 같은 전승의 틀 위에서 이를 뒤집는다. 번성은 저주가 아니라 축복이다.",
+ "확인일": "2026-12-11",
+ "osis": [
+  "Gen.1.26-Gen.1.28",
+  "Gen.6.5-Gen.6.8",
+  "Gen.6.14-Gen.6.16",
+  "Gen.9.1"
+ ]
+}
