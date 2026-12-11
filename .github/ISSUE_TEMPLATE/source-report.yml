@@ -1,0 +1,20 @@
+name: 출처 제보
+description: 이 단락이나 카드에 더할 좋은 출처를 알려 주세요
+labels: [출처]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: 어느 단락·카드인가요
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 출처 서지와 주소
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 무엇을 보여 주나요

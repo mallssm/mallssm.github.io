@@ -1,0 +1,110 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://mallssm.github.io/schema/passage.schema.json",
+ "title": "말씀자료실 설교 단락",
+ "type": "object",
+ "required": [
+  "id",
+  "book",
+  "범위",
+  "osis",
+  "제목",
+  "한줄답",
+  "강조",
+  "그시대",
+  "강단",
+  "틀린말",
+  "바른말",
+  "문답",
+  "카드",
+  "자료실견해",
+  "작성",
+  "확인",
+  "상태"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "book": {
+   "type": "string"
+  },
+  "범위": {
+   "type": "string"
+  },
+  "osis": {
+   "type": "string"
+  },
+  "제목": {
+   "type": "string"
+  },
+  "한줄답": {
+   "type": "string"
+  },
+  "강조": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "그시대": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "그시대카드": {
+   "type": "string"
+  },
+  "강단": {
+   "type": "string"
+  },
+  "틀린말": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "바른말": {
+   "type": "string"
+  },
+  "말투": {
+   "type": "string"
+  },
+  "문답": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "q",
+     "a"
+    ]
+   }
+  },
+  "카드": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1
+  },
+  "자료실견해": {
+   "type": "string"
+  },
+  "작성": {
+   "type": "string"
+  },
+  "확인": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "상태": {
+   "enum": [
+    "견본",
+    "공개"
+   ]
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://mallssm.github.io/schema/card.schema.json",
+ "title": "말씀자료실 근거 카드",
+ "type": "object",
+ "required": [
+  "id",
+  "종류",
+  "이름",
+  "구절",
+  "osis",
+  "무엇",
+  "언제",
+  "어디",
+  "발굴",
+  "소장",
+  "요지",
+  "출처",
+  "반론",
+  "신호",
+  "설교거리",
+  "확인일"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^(artifact|inscription|site|document|issue)-[a-z0-9-]+$"
+  },
+  "종류": {
+   "enum": [
+    "유물",
+    "비문",
+    "유적",
+    "문서",
+    "쟁점"
+   ]
+  },
+  "이름": {
+   "type": "string"
+  },
+  "구절": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1
+  },
+  "osis": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1
+  },
+  "무엇": {
+   "type": "string"
+  },
+  "언제": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "어디": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "발굴": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "소장": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "요지": {
+   "type": "string"
+  },
+  "출처": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "서지",
+     "주소",
+     "등급"
+    ],
+    "properties": {
+     "서지": {
+      "type": "string"
+     },
+     "주소": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "등급": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "반론": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "학자",
+     "서지",
+     "요지"
+    ]
+   }
+  },
+  "신호": {
+   "enum": [
+    "확실",
+    "유력",
+    "약함",
+    "논쟁"
+   ]
+  },
+  "설교거리": {
+   "type": "string"
+  },
+  "확인일": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "신호": {
+      "const": "논쟁"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "반론": {
+      "minItems": 1
+     }
+    }
+   }
+  }
+ ]
+}

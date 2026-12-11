@@ -1,0 +1,22 @@
+name: 오류 신고
+description: 사실·출처·신호가 틀린 곳을 알려 주세요
+labels: [오류]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: 어느 쪽인가요
+      description: 페이지 주소나 카드 이름
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 무엇이 틀렸나요
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 근거가 되는 출처
+      description: 책·논문·발굴보고서 서지나 주소
