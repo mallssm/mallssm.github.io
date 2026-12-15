@@ -6,6 +6,7 @@ python3 site/build.py --out DIR  # 다른 곳에 쓴다
 """
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -22,6 +23,25 @@ SIG = {"확실": ("s-sure", "on on on"), "유력": ("s-likely", "on on off"), "�
 GRADE = {"A": "발굴보고서·학술지·소장 기록", "B": "학술서·사전", "C": "대중 자료"}
 CARD_KEYS = ["id", "종류", "이름", "구절", "osis", "무엇", "언제", "어디", "발굴", "소장", "요지", "출처", "반론", "신호", "설교거리", "확인일"]
 PASSAGE_KEYS = ["id", "book", "범위", "osis", "제목", "한줄답", "강조", "그시대", "강단", "틀린말", "바른말", "문답", "카드", "자료실견해", "작성", "확인", "상태"]
+OVERVIEW_KEYS = ["slug", "이름", "제목", "요약", "원어", "모바일", "a4", "youtube"]
+
+SHEET_BAR_CSS = """<style id="msj-chrome">
+.msj-bar{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:10px;
+max-width:420px;margin:0 auto 12px;padding:10px 14px;border-radius:999px;
+background:rgba(245,245,247,.84);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+border:1px solid rgba(255,255,255,.82);box-shadow:0 6px 20px rgba(20,20,30,.08);
+font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:13px;line-height:1}
+.msj-bar.is-a4{max-width:210mm;margin:12px auto 14px}
+.msj-back{color:#1D1D1F;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px}
+.msj-seg{display:inline-flex;align-items:center;gap:4px}
+.msj-tab,.msj-print{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;
+text-decoration:none;border:1px solid transparent;color:#6E6E73;background:transparent;cursor:pointer;font-family:inherit}
+.msj-tab.on{background:#1D1D1F;color:#FFFFFF}
+.msj-tab:not(.on){border-color:#D2D2D7;background:rgba(255,255,255,.7);color:#1D1D1F}
+.msj-print{background:#E8590C;color:#FFFFFF;border-color:#E8590C}
+@media screen and (max-width:460px){.msj-bar:not(.is-a4){max-width:100%;border-radius:0;margin:0;border-left:0;border-right:0;border-top:0;border-bottom:1px solid rgba(29,29,31,.08);box-shadow:none}}
+@media print{.msj-bar{display:none!important}}
+</style>"""
 
 
 def load():
@@ -43,7 +63,16 @@ def load():
             if cid not in cards:
                 sys.exit(f"{f.name}: 없는 카드 {cid}")
         passages.append(p)
-    return books, cards, passages
+    overviews = {}
+    ov_dir = DATA / "overviews"
+    if ov_dir.exists():
+        for f in sorted(ov_dir.glob("*.json")):
+            o = json.loads(f.read_text(encoding="utf-8"))
+            miss = [k for k in OVERVIEW_KEYS if k not in o]
+            if miss:
+                sys.exit(f"{f.name}: 빠진 칸 {miss}")
+            overviews[o["slug"]] = o
+    return books, cards, passages, overviews
 
 
 def sig(s, extra=""):
@@ -52,8 +81,10 @@ def sig(s, extra=""):
     return f'<span class="sig {cls}{extra}"><span class="dots">{ds}</span>{E(s)}</span>'
 
 
-def page(title, desc, body, path):
+def page(title, desc, body, path, crumb_extra="", home=False):
     url = f"{BASE}{path}"
+    cls = "page is-home" if home else "page"
+    crumb = f'<span class="crumb-path"><a href="/">말씀자료실</a>{crumb_extra}</span>' if crumb_extra else '<a href="/">말씀자료실</a>'
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -62,10 +93,10 @@ def page(title, desc, body, path):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:type" content="article"><link rel="canonical" href="{url}">
 <style>{CSS}</style></head>
-<body><div class="page">
-<nav class="crumb"><a href="/">말씀자료실</a></nav>
+<body><div class="{cls}">
+<nav class="crumb">{crumb}<span class="crumb-tag">무료 자료실</span></nav>
 {body}
-<footer class="foot">데이터 <a href="{REPO}/blob/main/LICENSE-DATA.md">CC BY 4.0</a> · 코드 MIT · <a href="{REPO}">GitHub</a></footer>
+<footer class="foot">말씀정리 (@mallssm) · 데이터 <a href="{REPO}/blob/main/LICENSE-DATA.md">CC BY 4.0</a> · 코드 MIT · <a href="{REPO}">GitHub</a></footer>
 </div></body></html>
 """
 
@@ -74,6 +105,37 @@ def write(path, text):
     f = OUT / path.strip("/") / "index.html" if not path.endswith(".html") else OUT / path.strip("/")
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
+
+
+def inject_sheet_bar(raw_html, slug, bookname, mode):
+    if mode == "mobile":
+        bar = (
+            f'<nav class="msj-bar" aria-label="자료실 이동">'
+            f'<a class="msj-back" href="/">← 전체</a>'
+            f'<div class="msj-seg">'
+            f'<span class="msj-tab on">모바일</span>'
+            f'<a class="msj-tab" href="/{E(slug)}/a4.html">A4 인쇄</a>'
+            f'</div></nav>'
+        )
+    else:
+        bar = (
+            f'<nav class="msj-bar is-a4" aria-label="자료실 이동">'
+            f'<a class="msj-back" href="/">← 전체</a>'
+            f'<div class="msj-seg">'
+            f'<a class="msj-tab" href="/{E(slug)}/one-sheet/">모바일</a>'
+            f'<button type="button" class="msj-print" onclick="window.print()">인쇄 · PDF</button>'
+            f'</div></nav>'
+        )
+    out = re.sub(r"</head>", SHEET_BAR_CSS + "\n</head>", raw_html, count=1, flags=re.I)
+    out = re.sub(r"(<body[^>]*>)", r"\1\n" + bar, out, count=1, flags=re.I)
+    return out
+
+
+def highlight(text, em):
+    t = E(text)
+    if em and em in text:
+        t = t.replace(E(em), f"<em>{E(em)}</em>", 1)
+    return t
 
 
 def sources_html(c):
@@ -167,46 +229,99 @@ def build_card(c, used_in):
     return path
 
 
-def build_book(b, ps):
-    rows = "".join(f'<li><a href="/{b["slug"]}/{p["id"].split("-", 1)[1]}/"><span class="r">{E(p["범위"])}</span>'
-                   f'<b>{E(p["제목"])}</b><span class="s">{E(p["한줄답"])}</span></a></li>' for p in ps)
-    body = f'<h1 class="bookh">{E(b["이름"])}</h1><p class="ref">{b["장"]}장 · 설교 단락 {len(ps)}개</p><ul class="plist">{rows}</ul>'
-    path = f"/{b['slug']}/"
-    write(path, page(f"{b['이름']} · 말씀자료실", f"{b['이름']} 설교 단락별 고고학·배경 자료", body, path))
+def build_sheets(b, ov):
+    slug = b["slug"]
+    sdir = DATA / "sheets" / slug
+    built = []
+    thumb = sdir / "thumb.jpg"
+    if thumb.exists():
+        dst = OUT / slug / "thumb.jpg"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(thumb, dst)
+    if ov.get("모바일") and (sdir / "mobile.html").exists():
+        raw = (sdir / "mobile.html").read_text(encoding="utf-8")
+        p = f"/{slug}/one-sheet/"
+        write(p, inject_sheet_bar(raw, slug, b["이름"], "mobile"))
+        built.append(p)
+    if ov.get("a4") and (sdir / "a4.html").exists():
+        raw = (sdir / "a4.html").read_text(encoding="utf-8")
+        p = f"/{slug}/a4.html"
+        write(p, inject_sheet_bar(raw, slug, b["이름"], "a4"))
+        built.append(p)
+    return built
+
+
+def build_book(b, ps, ov):
+    slug = b["slug"]
+    parts = [f'{b["장"]}장']
+    if ov:
+        parts.append("한 장 총정리")
+    if ps:
+        parts.append(f"설교 단락 {len(ps)}개")
+    hero = ""
+    if ov:
+        btns = []
+        if ov.get("모바일"):
+            btns.append(f'<a class="btn primary" href="/{slug}/one-sheet/">모바일 한 장 보기 →</a>')
+        if ov.get("a4"):
+            btns.append(f'<a class="btn ghost" href="/{slug}/a4.html">A4 인쇄 · PDF</a>')
+        if ov.get("youtube"):
+            btns.append(f'<a class="btn yt" href="{E(ov["youtube"])}" target="_blank" rel="noopener">총정리 영상 ↗</a>')
+        meta_txt = '<span class="badge pt">한 장 총정리</span>' + (f'<span>{E(ov["원어"])}</span>' if ov.get("원어") else "")
+        hero = f"""<div class="glass hero-sheet">
+<div class="hero-meta">{meta_txt}</div>
+<p class="hero-title">{highlight(ov["제목"], ov.get("강조", ""))}</p>
+<p class="hero-deck">{E(ov["요약"])}</p>
+<div class="actions">{"".join(btns)}</div>
+<p class="btn-hint">스마트폰에서는 모바일 한 장을, 인쇄·소그룹 나눔에는 A4 버전을 쓰세요.</p>
+</div>"""
+    if ps:
+        rows = "".join(f'<li><a href="/{slug}/{p["id"].split("-", 1)[1]}/"><span class="r">{E(p["범위"])}</span>'
+                       f'<b>{E(p["제목"])}</b><span class="s">{E(p["한줄답"])}</span></a></li>' for p in ps)
+        psec = f'<section><div class="sec-head"><h2>설교 단락별 배경</h2><span class="sec-meta">{len(ps)}개</span></div><ul class="plist">{rows}</ul></section>'
+    else:
+        psec = '<section><h2>설교 단락별 배경</h2><div class="glass empty-box">이 권의 설교 단락별 고고학·배경 카드는 순차적으로 채워집니다.</div></section>'
+    body = f'<p class="kicker"><i></i>{"구약" if b["구약"] else "신약"}</p><h1 class="bookh">{E(b["이름"])}</h1><p class="ref">{" · ".join(parts)}</p>{hero}{psec}'
+    path = f"/{slug}/"
+    desc = ov["요약"] if ov else f'{b["이름"]} 설교 단락별 고고학·배경 자료'
+    write(path, page(f'{b["이름"]} · 말씀자료실', desc, body, path, f'<span>/</span><span>{E(b["이름"])}</span>'))
     return path
 
 
-def build_home(books, by_book, ncards):
-    def grid(ot):
-        cells = []
-        for b in books:
-            if b["구약"] != ot:
-                continue
-            if by_book.get(b["slug"]):
-                cells.append(f'<a class="bk on" href="/{b["slug"]}/">{E(b["이름"])}</a>')
-            else:
-                cells.append(f'<span class="bk">{E(b["이름"])}</span>')
-        return "".join(cells)
-    nps = sum(len(v) for v in by_book.values())
-    body = f"""<h1 class="home">설교 단락 하나를<br>한 장으로.</h1>
-<p class="lead">고고학·역사·지리 자료를 출처와 확신도까지 달아 둔 목회자·신학생용 자료실입니다. 지금 단락 {nps}개, 근거 카드 {ncards}장.</p>
-<input id="q" class="search" type="search" placeholder="구절·유물·지명 찾기 (예: 창 24, 낙타)" autocomplete="off">
-<ul id="hits" class="plist"></ul>
-<section><h2>구약</h2><div class="grid">{grid(True)}</div></section>
-<section><h2>신약</h2><div class="grid">{grid(False)}</div></section>
-<section><h2>신호 읽는 법</h2>{legend()}<p class="note">확실은 직접 다룬 1차 출처가 있을 때, 논쟁은 학자들이 갈릴 때입니다. 논쟁은 틀렸다는 뜻이 아닙니다.</p></section>
-<script>
-let D=null;const q=document.getElementById('q'),h=document.getElementById('hits');
-q.addEventListener('input',async()=>{{if(!D)D=await (await fetch('/search.json')).json();const t=q.value.trim().toLowerCase();
-h.innerHTML='';if(!t)return;D.filter(x=>x.k.toLowerCase().includes(t)).slice(0,20).forEach(x=>{{const li=document.createElement('li');
-const a=document.createElement('a');a.href=x.u;a.textContent=x.t;li.appendChild(a);h.appendChild(li);}});}});
-</script>"""
-    write("/", page("말씀자료실 — 설교 단락별 고고학·배경 자료", "설교 단락 하나를 한 장으로. 출처와 확신도를 단 성경 고고학·배경 자료실.", body, "/"))
+def build_home(books, by_book, overviews, ncards):
+    posters = []
+    for b in books:
+        s = b["slug"]
+        if s not in overviews:
+            continue
+        ov = overviews[s]
+        part = "구약" if b["구약"] else "신약"
+        img_html = f'<img src="/{s}/thumb.jpg" alt="{E(b["이름"])} 한 장 총정리" loading="lazy">' if ov.get("thumb") else ""
+        tools = []
+        if ov.get("a4"):
+            tools.append(f'<a class="mini-link" href="/{s}/a4.html">A4 인쇄</a>')
+        posters.append(f"""<article class="glass poster">
+<a class="poster-main" href="/{s}/one-sheet/">
+<div class="poster-img">{img_html}<span class="poster-pill">{part} · {b["장"]}장</span>
+<div class="poster-name"><b>{E(b["이름"])}</b><span>{E(ov.get("원어", ""))}</span></div></div>
+<div class="poster-body"><p class="poster-title">{highlight(ov["제목"], ov.get("강조", ""))}</p></div>
+</a>
+<div class="poster-bar"><a class="poster-open" href="/{s}/one-sheet/">한 장 보기 →</a><span class="poster-tools">{"".join(tools)}</span></div>
+</article>""")
+
+    nov = len(overviews)
+    body = f"""<p class="kicker"><i></i>말씀정리 공식 자료실</p>
+<h1 class="home">성경 한 권을,<br><em>한 장</em>으로.</h1>
+<p class="lead">지금 완성된 {nov}권의 한 장 총정리입니다. 이미지를 누르면 모바일 한 장으로 바로 열립니다.</p>
+<section>
+<div class="sec-head"><h2>한 장 총정리</h2><span class="sec-meta">{nov}권 공개</span></div>
+<div class="gallery">{"".join(posters)}</div>
+</section>"""
+    write("/", page("말씀자료실 — 성경 한 권을 한 장으로", "성경 한 권 핵심 한 장 총정리 자료실.", body, "/", home=True))
 
 
 def main():
-    books, cards, passages = load()
-    # 장·절 차례로 (id "gen-11-27-12-5" → (11, 27)). 글자 차례면 1·11·24·3 순이 된다.
+    books, cards, passages, overviews = load()
     passages.sort(key=lambda p: (p["book"], *[int(x) for x in p["id"].split("-")[1:3]]))
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -221,19 +336,26 @@ def main():
         for cid in p["카드"]:
             used.setdefault(cid, []).append((u, f'{p["범위"]} {p["제목"]}'))
     for b in books:
-        if by_book.get(b["slug"]):
-            urls.append(build_book(b, by_book[b["slug"]]))
+        s = b["slug"]
+        ps = by_book.get(s, [])
+        ov = overviews.get(s)
+        if ps or ov:
+            u = build_book(b, ps, ov)
+            urls.append(u)
+        if ov:
+            urls.extend(build_sheets(b, ov))
+            search.append({"t": f'{b["이름"]} 한 장 총정리 — {ov["제목"]}', "u": f"/{s}/", "k": f'{b["이름"]} {b["약어"]} 한장 총정리 {ov["제목"]} {ov["요약"]} {ov.get("원어","")}'})
     for c in cards.values():
         u = build_card(c, used.get(c["id"], []))
         urls.append(u)
         search.append({"t": f'{c["이름"]} ({c["종류"]})', "u": u, "k": f'{c["이름"]} {c["종류"]} {" ".join(c["구절"])} {c["어디"] or ""}'})
-    build_home(books, by_book, len(cards))
+    build_home(books, by_book, overviews, len(cards))
     (OUT / "search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     write("/404.html", page("찾는 쪽이 없습니다 · 말씀자료실", "없는 주소", '<h1>찾는 쪽이 없습니다</h1><p><a href="/">처음으로</a></p>', "/404.html"))
-    print(f"지음 → {OUT}: 단락 {len(passages)} · 카드 {len(cards)} · 주소 {len(urls)}")
+    print(f"지음 → {OUT}: 총정리 {len(overviews)}권 · 단락 {len(passages)} · 카드 {len(cards)} · 주소 {len(urls)}")
 
 
 if __name__ == "__main__":

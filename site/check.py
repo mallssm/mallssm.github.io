@@ -5,8 +5,11 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 R = Path(__file__).resolve().parents[1]
 bad = 0
-for name, pat in (("card", "data/cards/*.json"), ("passage", "data/passages/*/*.json")):
-    v = Draft202012Validator(json.loads((R / f"schema/{name}.schema.json").read_text(encoding="utf-8")))
+for name, pat in (("card", "data/cards/*.json"), ("passage", "data/passages/*/*.json"), ("overview", "data/overviews/*.json")):
+    sp = R / f"schema/{name}.schema.json"
+    if not sp.exists():
+        continue
+    v = Draft202012Validator(json.loads(sp.read_text(encoding="utf-8")))
     for f in sorted(R.glob(pat)):
         for e in v.iter_errors(json.loads(f.read_text(encoding="utf-8"))):
             bad += 1

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "한 장 총정리",
+  "type": "object",
+  "required": ["slug", "이름", "제목", "요약", "원어", "모바일", "a4", "thumb", "youtube"],
+  "properties": {
+    "slug": { "type": "string", "minLength": 1 },
+    "이름": { "type": "string", "minLength": 1 },
+    "제목": { "type": "string", "minLength": 1 },
+    "강조": { "type": "string" },
+    "요약": { "type": "string", "minLength": 1 },
+    "원어": { "type": "string" },
+    "모바일": { "type": "boolean" },
+    "a4": { "type": "boolean" },
+    "thumb": { "type": "boolean" },
+    "youtube": { "type": "string" }
+  },
+  "additionalProperties": false
+}
